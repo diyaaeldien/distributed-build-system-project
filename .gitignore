@@ -1,0 +1,70 @@
+
+# Go binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Build directories
+/bin/
+/build/
+/dist/
+
+# Go workspace
+go.work
+go.work.sum
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Test and coverage outputs
+coverage.out
+coverage.html
+
+
+# JetBrains IDEs (IntelliJ IDEA / GoLand)
+.idea/
+
+# IntelliJ module files
+*.iml
+
+# IDE workspace
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/usage.statistics.xml
+
+# Local IDE configuration
+.idea/dictionaries/
+.idea/shelf/
+.idea/httpRequests/
+
+# GoLand / IntelliJ caches
+.idea/caches/
+.idea/dataSources/
+
+
+
