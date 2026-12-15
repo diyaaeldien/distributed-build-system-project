@@ -1,7 +1,7 @@
 package main
 
 import (
-	"distributed-build-system-project/cmd"
+	"distributed-build-system-project/src/cmd"
 	"log"
 )
 
