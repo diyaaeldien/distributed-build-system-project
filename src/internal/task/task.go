@@ -1,5 +1,8 @@
 package task
-import "time"
+import (
+    "time"
+    "distributed-build-system-project/src/internal/shared"
+)
 
 type TaskStatus string
 const (
@@ -7,20 +10,13 @@ const (
     TaskRunning TaskStatus = "running"
     TaskCompleted TaskStatus = "completed"
     TaskFailed TaskStatus = "failed"
+    TaskReady TaskStatus = "ready"
+
 )
-
-
-type TaskSpec struct {
-Command string
-Args    []string
-Inputs  []string
-Outputs []string
-}
-
 
 type TaskResult struct {
     ExitCode    int
-    OutputFiles []string
+    OutputFile string
     Stdout      string
     Stderr      string
 }
@@ -30,7 +26,7 @@ type Task struct {
     ID          string
     Status      TaskStatus
     Result      TaskResult
-    Spec        TaskSpec
+    Spec        shared.TaskSpec
     CreatedAt   time.Time
     StartedAt   *time.Time
     CompletedAt *time.Time
