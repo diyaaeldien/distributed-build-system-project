@@ -70,3 +70,29 @@ func (b *DAGBuilder) AddDependency(fromID, toID string) error {
     b.dependencies = append(b.dependencies, Dependency{FromID: fromID, ToID: toID})
     return nil
 }
+
+
+func (b *DAGBuilder) Build() (*DAG, error) {
+    if b == nil {
+        return nil, errors.New("builder is nil")
+    }
+
+    dag := &DAG{
+        tasks:    make(map[string]Task, len(b.tasks)),
+        children: make(map[string][]string, len(b.tasks)),
+        parents:  make(map[string][]string, len(b.tasks)),
+    }
+
+    for id, t := range b.tasks {
+        dag.tasks[id] = *t
+        dag.children[id] = []string{}
+        dag.parents[id] = []string{}
+    }
+
+    for _, d := range b.dependencies {
+        dag.children[d.FromID] = append(dag.children[d.FromID], d.ToID)
+        dag.parents[d.ToID] = append(dag.parents[d.ToID], d.FromID)
+    }
+
+    return dag, nil
+}
