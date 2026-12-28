@@ -13,19 +13,19 @@ type Dependency struct {
 
 
 type DAGBuilder struct {
-    tasks        map[string]*Task
+    tasks        map[string]*task.Task
     dependencies []Dependency
 }
 
 func NewDAGBuilder() *DAGBuilder {
     return &DAGBuilder{
-        tasks:        make(map[string]*Task),
+        tasks:        make(map[string]*task.Task),
         dependencies: []Dependency{},
     }
 }
 
 
-func (b *DAGBuilder) AddTask(task *Task) error {
+func (b *DAGBuilder) AddTask(task *task.Task) error {
     if b == nil {
         return errors.New("builder is nil")
     }
@@ -78,7 +78,7 @@ func (b *DAGBuilder) Build() (*DAG, error) {
     }
 
     dag := &DAG{
-        tasks:    make(map[string]Task, len(b.tasks)),
+        tasks:    make(map[string]task.Task, len(b.tasks)),
         children: make(map[string][]string, len(b.tasks)),
         parents:  make(map[string][]string, len(b.tasks)),
     }
