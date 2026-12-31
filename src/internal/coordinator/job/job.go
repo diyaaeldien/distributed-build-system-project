@@ -1,11 +1,11 @@
 package job
 
 import (
-	"crypto/rand"
 	"distributed-build-system-project/src/internal/coordinator/dag"
 	"distributed-build-system-project/src/internal/task"
 	"sync"
 	"time"
+	"uuid"
 )
 
 type TaskState struct {
@@ -41,7 +41,7 @@ func NewJob(d *dag.DAG) *Job {
 	taskIDs := d.TaskIDs()
 
 	j := &Job{
-		ID:          rand.Text(),
+		ID:          uuid.NewV4().String(),
 		DAG:         d,
 		Status:      JobPending,
 		CreatedAt:   time.Now(),
